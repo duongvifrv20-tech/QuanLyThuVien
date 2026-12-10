@@ -2,15 +2,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package bài.thực.hành.tuần.pkg10;
+package baithuchanhtuan10;
 import java.util.Scanner;
 public class SachThamKhao extends Sach {
     public double thue;
-
     public SachThamKhao() {
         super();
     }
-
     public SachThamKhao(String maSach, int ngay, int thang, int nam, double donGia,
                         int soLuong, String nhaXuatBan, double thue) {
         super(maSach, ngay, thang, nam, donGia, soLuong, nhaXuatBan);
