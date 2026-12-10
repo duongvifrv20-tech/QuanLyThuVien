@@ -4,58 +4,35 @@
  */
 package baithuchanhtuan10;
 
-import java.util.ArrayList;
 import java.util.Scanner;
 
 public class BaiThucHanhTuan10 {
 
-    // Nhập danh sách sách
-    static void nhapDanhSach(ArrayList<Sach> ds, Scanner sc) {
-        System.out.print("Nhập số lượng sách: ");
-        int n = sc.nextInt();
-        for (int i = 1; i <= n; i++) {
-            System.out.println("--- Sách thứ " + i + " ---");
-            System.out.print("Loại sách (1. Giáo khoa, 2. Tham khảo): ");
-            int loai = sc.nextInt();
-            Sach s;
-            if (loai == 1) {
-                s = new SachGiaoKhoa();
-            } else if (loai == 2) {
-                s = new SachThamKhao();
-            } else {
-                System.out.println("Loại sách không hợp lệ, nhập lại!");
-                i--;
-                continue;
-            }
-            s.NhapThongTinSach(sc);
-            ds.add(s);
-        }
-    }
-
-    // Xuất danh sách sách
-    static void xuatDanhSach(ArrayList<Sach> ds) {
-        System.out.println("=== Danh sách " + ds.size() + " cuốn sách ===");
-        for (Sach s : ds) {
-            s.InThongTinSach();
-        }
-    }
-
-    // Tính tổng tiền của tất cả các cuốn sách trong thư viện
-    static double tongTienTatCa(ArrayList<Sach> ds) {
-        double tong = 0;
-        for (Sach s : ds) {
-            tong += s.tinhThanhTien();
-        }
-        return tong;
-    }
-
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        ArrayList<Sach> danhSach = new ArrayList<>();
+        DSSach dsSach = new DSSach();
+        int chon;
 
-        nhapDanhSach(danhSach, sc);
-        xuatDanhSach(danhSach);
+        do {
+            System.out.println("\n===== QUẢN LÝ SÁCH =====");
+            System.out.println("1. Thêm sách");
+            System.out.println("2. Xoá sách");
+            System.out.println("3. Cập nhật sách");
+            System.out.println("4. Xuất danh sách");
+            System.out.println("5. Thống kê theo loại sách");
+            System.out.println("0. Thoát");
+            System.out.print("Chọn: ");
+            chon = sc.nextInt();
 
-        System.out.println("Tổng tiền của tất cả sách trong thư viện: " + tongTienTatCa(danhSach));
+            switch (chon) {
+                case 1: dsSach.them(sc); break;
+                case 2: dsSach.xoa(sc); break;
+                case 3: dsSach.capNhat(sc); break;
+                case 4: dsSach.xuat(); break;
+                case 5: dsSach.thongKe(); break;
+                case 0: System.out.println("Thoát chương trình."); break;
+                default: System.out.println("Lựa chọn không hợp lệ!");
+            }
+        } while (chon != 0);
     }
 }
